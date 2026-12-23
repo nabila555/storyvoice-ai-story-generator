@@ -25,6 +25,8 @@ no API key and no GPU required.
 - **Tone analysis.** See the label, confidence, a short explanation and all class probabilities.
 - **Story controls.** Choose from eight genres, three lengths and six writing styles, and set the
   creativity.
+- **Planned stories.** The model plans the hero, problem and ending first, and the app checks that the
+  plan follows your idea.
 - **Live output.** Read the story while it is being written.
 - **Automatic titles.** The model suggests one, or you can enter your own.
 - **Story library.** Search, filter, read, copy, download as TXT and delete.
@@ -250,8 +252,8 @@ files are kept, so the story library can be lost when the app restarts.
 - **Small models make mistakes.** Stories can contain contradictions, clichés or an unexpected
   length.
 - **English works best.** The sentiment model only understands English.
-- **CPU generation is slow.** A short story took about two minutes on the test computer, and
-  a long one more than three.
+- **CPU generation is slow.** On the test computer, a short story took two and a half to four
+  minutes and a long one about six, including planning.
 - **Generated content is unfiltered.** It may be biased or upsetting, so read it before sharing.
 
 ## Future improvements

@@ -88,7 +88,9 @@ def generate() -> None:
     sentiment = get_analysis()
     model = get_story_model()
     preview = st.empty()
-    with st.spinner("Writing your story. On a CPU this can take a few minutes…", show_time=True):
+    with st.spinner(
+        "Planning and writing your story. On a CPU this can take a few minutes…", show_time=True
+    ):
         state.current_story = create_story(
             StoryRequest(
                 idea=state.idea,

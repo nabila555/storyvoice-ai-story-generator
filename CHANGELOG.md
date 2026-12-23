@@ -3,6 +3,19 @@
 This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-23
+
+### Added
+
+- Stories are planned before they are written. A plan that ignores the user's idea is replaced.
+- A minimum length, so that a story cannot stop before the selected length is reached.
+
+### Changed
+
+- New story prompt with clear rules for the hero, setting, conflict, choice and ending.
+- Titles are based on the opening and the ending instead of the opening alone.
+- The default creativity is 0.6 instead of 0.8, which gives more coherent stories.
+
 ## [1.1.0] - 2026-12-23
 
 ### Added

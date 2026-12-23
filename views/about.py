@@ -18,8 +18,10 @@ st.markdown(
    The temporary file is deleted right after transcription.
 2. **Speech to text.** Whisper turns the sound into text, which you can edit.
 3. **Sentiment analysis.** A classifier assigns probabilities to negative, neutral and positive.
-4. **Prompt building.** Your idea, its tone, the genre, length and style become one instruction.
-5. **Story generation.** A language model writes the story piece by piece, so you can read along.
+4. **Planning.** A language model plans the hero, problem and ending. The app checks that the plan
+   follows your idea.
+5. **Story generation.** The model writes the story from the plan and your settings, piece by
+   piece, so you can read along.
 6. **Storage.** The finished story is saved in a SQLite database. Audio is not saved.
 
 **About the tone result:** {SENTIMENT_NOTE}

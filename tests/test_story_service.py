@@ -9,9 +9,8 @@ REQUEST = {"idea": "  a robot learns to paint  ", "genre": "Comedy", "length": "
 def test_story_is_generated_named_and_saved(repository):
     partial = []
     request = StoryRequest(**REQUEST, transcription="a robot learns to pain")
-    story = create_story(
-        request, SENTIMENT, repository, model=FakeStoryModel(), on_text=partial.append
-    )
+    model = FakeStoryModel(["Hero: a robot who learns to paint.", STORY_TEXT, "The Last Lamp"])
+    story = create_story(request, SENTIMENT, repository, model=model, on_text=partial.append)
 
     assert repository.search() == [story]
     assert (story.title, story.story) == ("The Last Lamp", STORY_TEXT)
@@ -27,7 +26,8 @@ def test_users_own_title_skips_title_generation(repository):
         StoryRequest(**REQUEST, title=" Rusty "), SENTIMENT, repository, model=model
     )
     assert story.title == "Rusty"
-    assert len(model.calls) == 1
+    prompts = [call["messages"][0]["content"] for call in model.calls]
+    assert not any("name short stories" in prompt for prompt in prompts)
 
 
 def test_file_names_are_safe():

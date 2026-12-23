@@ -22,13 +22,14 @@ import soundfile as sf
 
 from src.database.db import Story, StoryRepository
 
+PLAN_TEXT = "Hero: Mara, the lighthouse keeper.\nProblem: She receives a mysterious letter."
 STORY_TEXT = "Mara lit the lamp.\n\nThe sea answered her.\n\nShe finally went home."
 
 
 class FakeStoryModel:
     """Stands in for StoryModel and records what it was asked."""
 
-    def __init__(self, replies=(STORY_TEXT, "The Last Lamp"), cut_off=False):
+    def __init__(self, replies=(PLAN_TEXT, STORY_TEXT, "The Last Lamp"), cut_off=False):
         self.replies = list(replies)
         self.cut_off = cut_off
         self.calls = []

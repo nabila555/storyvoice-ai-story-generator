@@ -73,19 +73,24 @@ class LengthPreset:
 
     word_range: tuple[int, int]
     max_new_tokens: int
+    scope: str  # how much plot fits; small models follow this better than a word count
 
     @property
     def description(self) -> str:
-        """Human-readable word range, e.g. ``250-450 words``."""
+        """Human-readable word range, e.g. ``250-550 words``."""
         return f"{self.word_range[0]}-{self.word_range[1]} words"
 
 
 # Budgets are generous (roughly 1.4 tokens per English word plus headroom) so
 # the model can reach its ending instead of being cut off.
 LENGTH_PRESETS: dict[str, LengthPreset] = {
-    "Short": LengthPreset((250, 450), 750),
-    "Medium": LengthPreset((450, 650), 1_050),
-    "Long": LengthPreset((700, 1_000), 1_700),
+    "Short": LengthPreset((250, 550), 750, "one continuous episode with a quick build-up"),
+    "Medium": LengthPreset(
+        (450, 700), 1_050, "continuous prose that moves through three connected moments"
+    ),
+    "Long": LengthPreset(
+        (700, 1_000), 1_700, "continuous prose that moves through five connected moments"
+    ),
 }
 
 # Each genre carries a hint that steers the model toward its conventions.
@@ -114,4 +119,4 @@ WRITING_STYLES: dict[str, str] = {
 # Creativity maps to sampling temperature.
 MIN_CREATIVITY = 0.3
 MAX_CREATIVITY = 1.2
-DEFAULT_CREATIVITY = 0.8
+DEFAULT_CREATIVITY = 0.6  # small models lose the plot at higher values

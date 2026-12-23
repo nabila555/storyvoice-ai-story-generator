@@ -15,7 +15,9 @@ sequenceDiagram
     User->>Page: Correct text, choose settings
     Page->>Sent: Idea
     Sent-->>Page: Label, confidence, scores
-    Page->>Gen: Prompt (idea, tone, genre, length, style)
+    Page->>Gen: Idea and genre
+    Gen-->>Page: Plan, checked against the idea
+    Page->>Gen: Prompt (idea, plan, tone, genre, length, style)
     Gen-->>Page: Story, piece by piece
     Page->>Gen: Start of the story
     Gen-->>Page: Title
@@ -67,18 +69,27 @@ label is right in 90% of cases, and it says nothing certain about the writer's f
 
 Code: `src/models/text_generation.py`
 
-1. **Build the prompt.** `build_story_prompt` combines the idea, tone, genre, length and style, and
-   asks for a beginning, middle and ending. The sentiment becomes a hint such as "serious and
-   emotionally honest about hardship or fear".
-2. **Apply the chat template.** Instruction-tuned models expect special markers around system and
+1. **Plan.** The model first writes six short lines: hero, setting, problem, reason, choice and
+   ending. The request includes one worked example, because small models copy an example more
+   reliably than they follow rules. Planning uses a low temperature.
+2. **Check the plan.** The code counts how many key words of the idea appear in the plan. Below 60%,
+   it asks again, up to three times, and keeps the best plan. This is a simple word comparison. It
+   notices a missing letter or clock, but not a logical mistake.
+3. **Build the story prompt.** `build_story_prompt` combines the genre, tone, style and length with
+   rules for the beginning, middle and ending. The idea and plan come last, where small models pay
+   the most attention.
+4. **Apply the chat template.** Instruction-tuned models expect special markers around system and
    user messages. The tokenizer knows the right format for its model.
-3. **Check the context window.** Prompt and output share one limit. The output budget shrinks if
+5. **Check the context window.** Prompt and output share one limit. The output budget shrinks if
    needed, and an idea that leaves no room is refused with an explanation.
-4. **Sample tokens.** The model predicts probabilities for the next token, one is drawn, and the
+6. **Sample tokens.** The model predicts probabilities for the next token, one is drawn, and the
    process repeats:
    - *Temperature* is the creativity slider. Low values favor likely tokens.
    - *Top-p 0.92* ignores the unlikely tail of the distribution.
    - *Repetition penalty 1.05* discourages loops.
-5. **Clean up.** A copied idea is removed. If the token limit was reached, the text is cut after
+   - *Min-p 0.05* skips tokens that are far less likely than the best one.
+   - *Minimum length* keeps the model from stopping before the selected length is reached.
+7. **Clean up.** Section headings and a copied idea are removed. If the token limit was reached, the text is cut after
    the last complete sentence.
-6. **Name the story.** A second, short request asks for a title.
+8. **Name the story.** A last, short request shows the model the opening and the ending, and asks for a
+   title based on an important object, place or moment.
