@@ -61,7 +61,7 @@ page uses it to update the preview, so the backend never needs to know about Str
 | `torch` and `transformers` are imported inside the loaders | The app opens quickly and loads nothing until a model is needed. |
 | One lock per model | All browser sessions share a model, and tokenizers are not safe to use from several threads at once. |
 | `views/` instead of `pages/` | Streamlit automatically runs files in `pages/`. Opening such a page directly on a freshly started server skips the setup in `app.py`. |
-| SoundFile instead of ffmpeg | It installs with pip on every platform. The drawback is that M4A is not supported. |
+| SoundFile and PyAV instead of a system ffmpeg | Both install with pip. PyAV is only used for M4A, which SoundFile cannot read. |
 | A new SQLite connection per operation | Streamlit uses several threads, and SQLite connections should not be shared between them. |
 | Stories have an `owner` | It allows separate libraries per session on public servers. |
 

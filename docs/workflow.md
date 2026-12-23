@@ -39,7 +39,7 @@ Code: `src/services/audio_service.py`, `src/models/speech_to_text.py`
 
 1. **Validate.** The extension and size are checked first. The real test is decoding, because a
    text file can be named `idea.wav`.
-2. **Decode, mix, resample.** SoundFile reads the samples. Channels are averaged to mono, and the
+2. **Decode, mix, resample.** SoundFile reads the samples (PyAV for M4A). Channels are averaged to mono, and the
    signal is resampled to the 16,000 samples per second that Whisper was trained on.
 3. **Reject silence.** Whisper tends to invent sentences for silent audio, so recordings below a
    loudness threshold are refused.

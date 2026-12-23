@@ -25,40 +25,52 @@ def request_generation() -> None:
     state.generate_requested = True
 
 
+def transcribe(name: str, data: bytes) -> None:
+    """Transcribe audio into the idea box and report the outcome."""
+    try:
+        model = get_speech_model()
+        with st.spinner("Listening to your recording…"):
+            text = transcribe_upload(name, data, model=model)
+    except StoryVoiceError as error:
+        st.error(str(error))
+        return
+    state.transcription = text
+    # Allowed because the text area below has not been created in this run.
+    state.idea = text[: config.MAX_IDEA_CHARS]
+    if len(text) > config.MAX_IDEA_CHARS:
+        st.warning(
+            f"The transcription was longer than {config.MAX_IDEA_CHARS:,} characters, so "
+            "only the beginning was kept."
+        )
+    else:
+        st.success("Transcribed. Check the text below and correct anything Whisper misheard.")
+
+
 def show_audio_input() -> None:
-    """Let the user record or upload audio and transcribe it into the idea box."""
-    source = st.segmented_control(
-        "Audio source", ["Record", "Upload"], default="Record", label_visibility="collapsed"
-    )
-    if source == "Upload":
-        audio = st.file_uploader(
-            "Audio file",
+    """Offer recording and uploading side by side, each with its own button."""
+    record_column, upload_column = st.columns(2, gap="large")
+    with record_column:
+        recording = st.audio_input("Record your voice", sample_rate=config.WHISPER_SAMPLE_RATE)
+        use_recording = st.button(
+            "Transcribe recording", disabled=recording is None, icon=":material/mic:"
+        )
+    with upload_column:
+        upload = st.file_uploader(
+            "Upload a sound recording",
             type=list(config.SUPPORTED_AUDIO_EXTENSIONS),
             help=f"Up to {config.MAX_AUDIO_MB} MB and {config.MAX_AUDIO_SECONDS // 60} minutes.",
         )
-        if audio:
-            st.audio(audio)
-    else:
-        audio = st.audio_input("Record your idea", sample_rate=config.WHISPER_SAMPLE_RATE)
+        if upload:
+            st.audio(upload)
+        use_upload = st.button(
+            "Transcribe file", disabled=upload is None, icon=":material/upload_file:"
+        )
 
-    if st.button("Transcribe", disabled=audio is None, icon=":material/graphic_eq:"):
-        try:
-            model = get_speech_model()
-            with st.spinner("Listening to your recording…"):
-                text = transcribe_upload(audio.name, audio.getvalue(), model=model)
-        except StoryVoiceError as error:
-            st.error(str(error))
-            return
-        state.transcription = text
-        # Allowed because the text area below has not been created in this run.
-        state.idea = text[: config.MAX_IDEA_CHARS]
-        if len(text) > config.MAX_IDEA_CHARS:
-            st.warning(
-                f"The transcription was longer than {config.MAX_IDEA_CHARS:,} characters, so "
-                "only the beginning was kept."
-            )
-        else:
-            st.success("Transcribed. Check the text below and correct anything Whisper misheard.")
+    # Outside the columns, so that messages use the full width.
+    if use_recording and recording:
+        transcribe(recording.name, recording.getvalue())
+    elif use_upload and upload:
+        transcribe(upload.name, upload.getvalue())
 
 
 def get_analysis() -> dict:

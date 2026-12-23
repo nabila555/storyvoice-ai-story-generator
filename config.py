@@ -53,7 +53,7 @@ DATABASE_PATH = Path(_env("STORYVOICE_DB_PATH", str(PROJECT_ROOT / "data" / "sto
 ISOLATE_SESSIONS = _env_bool("STORYVOICE_ISOLATE_SESSIONS", False)
 
 # --- Audio limits -----------------------------------------------------------
-SUPPORTED_AUDIO_EXTENSIONS = ("wav", "mp3", "flac", "ogg")
+SUPPORTED_AUDIO_EXTENSIONS = ("wav", "mp3", "m4a", "flac", "ogg")
 MAX_AUDIO_MB = 25  # keep in sync with server.maxUploadSize in .streamlit/config.toml
 MIN_AUDIO_SECONDS = 0.5
 MAX_AUDIO_SECONDS = 300

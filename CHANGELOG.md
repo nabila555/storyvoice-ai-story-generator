@@ -3,6 +3,16 @@
 This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-23
+
+### Added
+
+- M4A uploads, the format used by many phones and by Windows Sound Recorder.
+
+### Changed
+
+- Recording and uploading are shown side by side on the Create Story page.
+
 ## [1.0.0] - 2026-12-23
 
 ### Added

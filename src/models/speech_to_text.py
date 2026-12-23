@@ -38,7 +38,7 @@ def transcribe_audio(audio_path: str, *, model: Any | None = None) -> str:
     """Convert the speech in an audio file to text.
 
     Args:
-        audio_path: Path to a WAV, MP3, FLAC or OGG file.
+        audio_path: Path to a WAV, MP3, M4A, FLAC or OGG file.
         model: A pipeline from :func:`load_speech_model`. Pass one to reuse it;
             when omitted, the model is loaded for this call only.
 

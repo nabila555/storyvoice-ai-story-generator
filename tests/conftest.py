@@ -15,6 +15,7 @@ os.environ["STORYVOICE_DB_PATH"] = str(Path(tempfile.mkdtemp()) / "test.db")
 os.environ["STORYVOICE_ISOLATE_SESSIONS"] = "false"
 os.environ["STORYVOICE_SPEECH_LANGUAGE"] = "en"
 
+import av
 import numpy as np
 import pytest
 import soundfile as sf
@@ -58,6 +59,20 @@ def make_audio(seconds=1.0, rate=16_000, channels=1, amplitude=0.3, fmt="WAV"):
     tone = amplitude * np.sin(2 * np.pi * 220 * time)
     buffer = io.BytesIO()
     sf.write(buffer, np.column_stack([tone] * channels), rate, format=fmt)
+    return buffer.getvalue()
+
+
+def make_m4a(seconds=1.0, rate=44_100):
+    """Return a sine tone encoded as M4A, like a phone recording."""
+    time = np.arange(int(seconds * rate)) / rate
+    tone = (0.3 * np.sin(2 * np.pi * 220 * time)).astype(np.float32)
+    buffer = io.BytesIO()
+    with av.open(buffer, "w", format="ipod") as container:
+        stream = container.add_stream("aac", rate=rate, layout="mono")
+        frame = av.AudioFrame.from_ndarray(tone[np.newaxis], format="fltp", layout="mono")
+        frame.sample_rate = rate
+        container.mux(stream.encode(frame))
+        container.mux(stream.encode(None))
     return buffer.getvalue()
 
 

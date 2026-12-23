@@ -21,7 +21,7 @@ card_grid(
     [
         (
             "Speak or type",
-            "Record in the browser, upload a WAV, MP3, FLAC or OGG file, or just type.",
+            "Record in the browser, upload a WAV, MP3, M4A, FLAC or OGG file, or just type.",
             "",
         ),
         (

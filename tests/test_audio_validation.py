@@ -9,7 +9,7 @@ from src.services.audio_service import load_audio, temporary_audio_file
 from src.services.story_service import transcribe_upload
 from src.utils.exceptions import InferenceError, ValidationError
 from src.utils.validators import validate_audio_upload
-from tests.conftest import FakePipeline, make_audio
+from tests.conftest import FakePipeline, make_audio, make_m4a
 
 
 @pytest.mark.parametrize("name", ["idea.wav", "IDEA.MP3", "a.b.flac", "x.ogg"])
@@ -40,6 +40,29 @@ def test_every_supported_format_becomes_16khz_mono(fmt):
     assert waveform.ndim == 1
     assert waveform.dtype == np.float32
     assert len(waveform) == pytest.approx(2 * config.WHISPER_SAMPLE_RATE, rel=0.05)
+
+
+def test_m4a_becomes_16khz_mono():
+    with temporary_audio_file("voice memo.m4a", make_m4a(seconds=2)) as path:
+        waveform = load_audio(path)
+    assert waveform.ndim == 1
+    assert waveform.dtype == np.float32
+    assert len(waveform) == pytest.approx(2 * config.WHISPER_SAMPLE_RATE, rel=0.05)
+
+
+@pytest.mark.parametrize(
+    ("data", "message"),
+    [
+        (b"this is not audio", "could not be read"),
+        (make_m4a(seconds=config.MAX_AUDIO_SECONDS + 1, rate=8_000), "longer than"),
+    ],
+)
+def test_unusable_m4a_is_explained(data, message):
+    with (
+        temporary_audio_file("idea.m4a", data) as path,
+        pytest.raises(ValidationError, match=message),
+    ):
+        load_audio(path)
 
 
 @pytest.mark.parametrize(

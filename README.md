@@ -20,7 +20,7 @@ no API key and no GPU required.
 
 ## Features
 
-- **Voice or text input.** Record in the browser, upload WAV, MP3, FLAC or OGG, or type.
+- **Voice or text input.** Record in the browser, upload WAV, MP3, M4A, FLAC or OGG, or type.
 - **Editable transcription.** Correct misheard words before they affect the story.
 - **Tone analysis.** See the label, confidence, a short explanation and all class probabilities.
 - **Story controls.** Choose from eight genres, three lengths and six writing styles, and set the
@@ -50,7 +50,7 @@ no API key and no GPU required.
 |---|---|
 | Interface | Streamlit, Plotly |
 | Models | Hugging Face Transformers, PyTorch |
-| Audio | SoundFile, SciPy |
+| Audio | SoundFile, PyAV, SciPy |
 | Storage | SQLite |
 | Quality | Pytest, Ruff, GitHub Actions |
 
@@ -155,7 +155,8 @@ cp .env.example .env
 streamlit run app.py
 ```
 
-The app opens at `http://localhost:8501`. Each model is downloaded the first time it is used, about
+The app opens at `http://localhost:8501`. To record your voice, use a regular browser such as
+Chrome or Edge and allow microphone access. Previews inside editors often block the microphone. Each model is downloaded the first time it is used, about
 4 GB in total. After that, the app works offline.
 
 ## Project structure
@@ -193,7 +194,7 @@ In the app:
 
 1. Open **Create Story** and record: *"An old clockmaker discovers that one of his clocks is
    counting down to something terrible."*
-2. Select **Transcribe** and correct the text if needed.
+2. Select **Transcribe recording** and correct the text if needed.
 3. Select **Analyze tone** to see how the model reads the idea. This step is optional, because it
    also runs automatically.
 4. Choose a genre and length, then select **Generate story**.
@@ -251,14 +252,13 @@ files are kept, so the story library can be lost when the app restarts.
 - **English works best.** The sentiment model only understands English.
 - **CPU generation is slow.** A short story took about two minutes on the test computer, and
   a long one more than three.
-- **M4A is not supported.** Convert the file to MP3 or WAV first.
 - **Generated content is unfiltered.** It may be biased or upsetting, so read it before sharing.
 
 ## Future improvements
 
 - Read stories aloud with a text-to-speech model.
 - Continue or revise a story with follow-up instructions.
-- Support M4A audio and multilingual sentiment analysis.
+- Support multilingual sentiment analysis.
 - Export stories as PDF or EPUB.
 - Compare story models with a small evaluation set.
 

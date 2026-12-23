@@ -43,7 +43,7 @@ st.table(
 
 st.header("Built with")
 st.markdown(
-    "Python, Streamlit, Hugging Face Transformers, PyTorch, SQLite, Plotly, SoundFile, SciPy "
+    "Python, Streamlit, Hugging Face Transformers, PyTorch, SQLite, Plotly, SoundFile, PyAV, SciPy "
     "and Pytest."
 )
 
