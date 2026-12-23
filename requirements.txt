@@ -1,0 +1,9 @@
+# Runtime dependencies. Versions tested together are listed in docs/models.md.
+streamlit>=1.52,<2
+transformers>=5.0,<6
+torch>=2.6
+plotly>=6.0,<8
+soundfile>=0.13        # decodes WAV, MP3, FLAC and OGG without a system ffmpeg
+scipy>=1.13            # audio resampling
+numpy>=1.26
+python-dotenv>=1.0

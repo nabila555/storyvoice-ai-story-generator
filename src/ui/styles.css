@@ -1,0 +1,92 @@
+/* StoryVoice look: a night-blue page, violet accents and serif story text.
+   Streamlit widgets are themed in .streamlit/config.toml; this file only styles
+   the custom HTML blocks and the page background. */
+
+.stApp {
+  background:
+    radial-gradient(60rem 34rem at 88% -8%, rgba(111, 70, 214, 0.34), transparent 70%),
+    linear-gradient(180deg, #14123a 0%, #0f1030 45%, #0b1230 100%);
+}
+
+.stMainBlockContainer { max-width: 68rem; padding-top: 5.5rem; }
+
+/* --- Home ---------------------------------------------------------------- */
+.sv-hero { padding: 1.5rem 0 0.5rem; }
+.sv-hero h1 {
+  font-family: "Source Serif", Georgia, serif;
+  font-size: clamp(2.4rem, 5vw, 3.7rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  color: #f4f2ff;
+  text-wrap: balance;
+}
+.sv-hero p { font-size: 1.1rem; line-height: 1.6; color: #c3c0e4; max-width: 34rem; margin: 0; }
+
+.sv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+.sv-card {
+  background: rgba(36, 36, 92, 0.55);
+  border: 1px solid #34356e;
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.35rem;
+}
+.sv-card h3 {
+  font-family: "Source Serif", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #f4f2ff;
+  margin: 0 0 0.45rem;
+  padding: 0;
+}
+.sv-card p { color: #c3c0e4; line-height: 1.55; margin: 0; }
+.sv-card .sv-model { margin-top: 0.8rem; font-size: 0.85rem; color: #a9a5d6; overflow-wrap: anywhere; }
+
+/* --- Sentiment ------------------------------------------------------------ */
+.sv-tone { border-left: 4px solid var(--tone); padding: 0.1rem 0 0.1rem 1rem; }
+.sv-tone strong { font-size: 1.35rem; color: #f4f2ff; }
+.sv-tone span { color: #c3c0e4; margin-left: 0.5rem; }
+.sv-tone p { margin: 0.35rem 0 0; color: #dcd9f5; }
+
+/* --- Stories -------------------------------------------------------------- */
+.sv-story {
+  background: linear-gradient(160deg, rgba(62, 44, 134, 0.5), rgba(24, 32, 88, 0.55));
+  border: 1px solid #3d3e80;
+  border-radius: 0.75rem;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+.sv-story > * { max-width: 43rem; margin-inline: auto !important; }
+.sv-story h2 {
+  font-family: "Source Serif", Georgia, serif;
+  font-size: 1.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #f4f2ff;
+  margin: 0 0 0.35rem;
+  padding: 0;
+}
+.sv-story p {
+  font-family: "Source Serif", Georgia, serif;
+  font-size: 1.13rem;
+  line-height: 1.75;
+  color: #e6e3fa;
+  margin: 0 0 1.05rem;
+}
+.sv-story p:last-child { margin-bottom: 0; }
+.sv-story .sv-meta { font-family: inherit; font-size: 0.92rem; color: #b5b1de; margin-bottom: 1.4rem; }
+
+.sv-entry h3 {
+  font-family: "Source Serif", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #f4f2ff;
+  margin: 0;
+  padding: 0;
+}
+.sv-entry .sv-meta { font-size: 0.88rem; color: #b5b1de; margin: 0.2rem 0 0.6rem; }
+.sv-entry p { color: #d3d0ef; line-height: 1.55; margin: 0; }

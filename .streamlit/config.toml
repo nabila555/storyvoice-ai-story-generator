@@ -1,0 +1,18 @@
+[server]
+maxUploadSize = 25
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+primaryColor = "#8b6cf0"
+backgroundColor = "#0f1030"
+secondaryBackgroundColor = "#1a1b47"
+textColor = "#eceafb"
+linkColor = "#b7a4ff"
+borderColor = "#34356e"
+showWidgetBorder = true
+baseRadius = "0.6rem"
+font = "sans-serif"
+headingFont = "serif"
