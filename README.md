@@ -273,8 +273,6 @@ keep their own licenses. The sentiment model by Cardiff NLP requires attribution
 
 ## Author
 
-> **Placeholder:** add your name and contact details.
-
-- Name: YOUR_NAME
+- Name: Nabila Yesmin
 - GitHub: [@nabila555](https://github.com/nabila555)
-- Contact: YOUR_EMAIL_OR_LINKEDIN
+- Email: [nabila.yesmin555@gmail.com](mailto:nabila.yesmin555@gmail.com)
